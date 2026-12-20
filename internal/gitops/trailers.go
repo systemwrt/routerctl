@@ -12,7 +12,7 @@ const (
 	ReviewedByTrailer      = "Reviewed-By"
 	AutomationActorTrailer = "Automation-Actor"
 	routerctlSync          = "routerctl sync"
-	routerOSBot            = "systemwrt-bot[bot]"
+	systemWrtBot            = "systemwrt-bot[bot]"
 	maxAIAssistedByLen     = 128
 )
 
@@ -70,8 +70,8 @@ func AddSyncTrailers(message string, options TrailerOptions) (string, error) {
 		appendTrailer(ReviewedByTrailer, reviewed)
 	}
 	if actor := strings.TrimSpace(options.AutomationActor); actor != "" {
-		if actor != routerOSBot {
-			return "", fmt.Errorf("%s must be %q", AutomationActorTrailer, routerOSBot)
+		if actor != systemWrtBot {
+			return "", fmt.Errorf("%s must be %q", AutomationActorTrailer, systemWrtBot)
 		}
 		appendTrailer(AutomationActorTrailer, actor)
 	}
@@ -228,11 +228,11 @@ func validateTrailerValues(trailers map[string][]string) error {
 	if value := first(trailers[GeneratedByTrailer]); value != "" && value != routerctlSync {
 		return fmt.Errorf("%s must be %q", GeneratedByTrailer, routerctlSync)
 	}
-	if value := first(trailers[AutomationActorTrailer]); value != "" && value != routerOSBot {
-		return fmt.Errorf("%s must be %q", AutomationActorTrailer, routerOSBot)
+	if value := first(trailers[AutomationActorTrailer]); value != "" && value != systemWrtBot {
+		return fmt.Errorf("%s must be %q", AutomationActorTrailer, systemWrtBot)
 	}
 	if value := first(trailers[ReviewedByTrailer]); value != "" {
-		if value == routerOSBot {
+		if value == systemWrtBot {
 			return fmt.Errorf("%s must name a human, not %q", ReviewedByTrailer, value)
 		}
 		// AI product names are not valid human reviewers.
@@ -263,7 +263,7 @@ func validateAIAssistedByValue(value string) error {
 	if len(value) > maxAIAssistedByLen {
 		return fmt.Errorf("%s value must be at most %d characters", AIAssistedByTrailer, maxAIAssistedByLen)
 	}
-	if value == routerOSBot {
+	if value == systemWrtBot {
 		return fmt.Errorf("%s must name an AI system, not %q", AIAssistedByTrailer, value)
 	}
 	// Reject values that are only whitespace or control characters after trim.
